@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Penjadwalan Pelajaran</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background-color: #f4f4f9; }
+        h1, h2 { color: #333; }
+        table { width: 100%; border-collapse: collapse; margin-bottom: 30px; background: #fff; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background-color: #007bff; color: white; }
+        .card { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h1>Penjadwalan Pelajaran</h1>
+        <p>Administrasi & pengelolaan data - Tingkat Menengah</p>
+
+        <!-- Tabel Guru -->
+        <h2>1. Data Guru</h2>
+        <table>
+            <tr>
+                <th>ID</th>
+                <th>NIP</th>
+                <th>Nama Guru</th>
+                <th>Jenis Kelamin</th>
+                <th>No. Telepon</th>
+            </tr>
+            <?php
+            // Koneksi Database
+            $conn = new mysqli("localhost", "root", "", "db_penjadwalan");
+            if ($conn->connect_error) { die("Koneksi gagal: " . $conn->connect_error); }
+
+            $sql = "SELECT * FROM guru";
+            $result = $conn->query($sql);
+            if ($result->num_rows > 0) {
+                while($row = $result->fetch_assoc()) {
+                    echo "<tr>
+                            <td>".$row["id_guru"]."</td>
+                            <td>".$row["nip"]."</td>
+                            <td>".$row["nama_guru"]."</td>
+                            <td>".$row["jenis_kelamin"]."</td>
+                            <td>".$row["no_telepon"]."</td>
+                          </tr>";
+                }
+            } else {
+                echo "<tr><td colspan='5'>Belum ada data</td></tr>";
+            }
+            ?>
+        </table>
+
+        <!-- Tabel Kelas -->
+        <h2>2. Data Kelas</h2>
+        <table>
+            <tr>
+                <th>ID</th>
+                <th>Nama Kelas</th>
+                <th>Tingkat</th>
+                <th>Jurusan</th>
+            </tr>
+            <?php
+            $sql = "SELECT * FROM kelas";
+            $result = $conn->query($sql);
+            if ($result->num_rows > 0) {
+                while($row = $result->fetch_assoc()) {
+                    echo "<tr>
+                            <td>".$row["id_kelas"]."</td>
+                            <td>".$row["nama_kelas"]."</td>
+                            <td>".$row["tingkat"]."</td>
+                            <td>".$row["jurusan"]."</td>
+                          </tr>";
+                }
+            } else {
+                echo "<tr><td colspan='4'>Belum ada data</td></tr>";
+            }
+            ?>
+        </table>
+
+        <!-- Tabel Mapel -->
+        <h2>3. Data Mata Pelajaran</h2>
+        <table>
+            <tr>
+                <th>ID</th>
+                <th>Nama Mapel</th>
+                <th>Kode</th>
+                <th>Jam Pelajaran</th>
+            </tr>
+            <?php
+            $sql = "SELECT * FROM mapel";
+            $result = $conn->query($sql);
+            if ($result->num_rows > 0) {
+                while($row = $result->fetch_assoc()) {
+                    echo "<tr>
+                            <td>".$row["id_mapel"]."</td>
+                            <td>".$row["nama_mapel"]."</td>
+                            <td>".$row["kode_mapel"]."</td>
+                            <td>".$row["jam_pelajaran"]."</td>
+                          </tr>";
+                }
+            } else {
+                echo "<tr><td colspan='4'>Belum ada data</td></tr>";
+            }
+            $conn->close();
+            ?>
+        </table>
+    </div>
+
+</body>
+</html>
